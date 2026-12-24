@@ -17,9 +17,9 @@ What this means for an adapter:
 
 Since `@iobroker/create-adapter` 4.3.0 (2026-12-18), a newly generated adapter tests on `ubuntu-latest` and `windows-latest` only. The generator sets the OS list to those two systems. Adapters created with create-adapter 4.2.1 or older still contain `macos-latest` until that line is removed.
 
-The adapter workflows in `ioBroker.example` (JavaScript, TypeScript, JavaScriptReact and TypeScriptReact) still list `macos-latest`. The VIS example has no `adapter-tests` matrix.
+All workflows in `ioBroker.example` that have an `adapter-tests` matrix still list `macos-latest` (checked on 2026-12-23).
 
-Keeping `macos-latest` in an existing workflow is still allowed. A cancelled macOS job still fails that workflow run, and the `deploy` job waits for every `adapter-tests` job.
+Keeping `macos-latest` in an existing workflow is still allowed. If a macOS job fails or is cancelled, the `deploy` job does not run, because it needs all `adapter-tests` jobs to succeed.
 
 ## Example
 
